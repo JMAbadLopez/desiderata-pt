@@ -349,6 +349,7 @@ const DOM = {
     modulesContainer: document.getElementById("modules-container"),
     catalogCount: document.getElementById("catalog-count"),
     hideUnavailableCheckbox: document.getElementById("hide-unavailable-checkbox"),
+    teachersDatalist: document.getElementById("teachers-list"),
     
     // Sidebar
     totalHoursDisplay: document.getElementById("total-hours-display"),
@@ -389,7 +390,12 @@ function setupEventListeners() {
     DOM.teacherNameInput.addEventListener("input", (e) => {
         teacherName = e.target.value.trim();
         DOM.summaryTeacherName.textContent = teacherName || "No especificado";
-        saveToLocalStorage();
+    });
+    
+    DOM.teacherNameInput.addEventListener("change", (e) => {
+        const newName = e.target.value.trim();
+        loadFromLocalStorage(newName);
+        render();
     });
     
     DOM.targetHoursInput.addEventListener("input", (e) => {
@@ -470,34 +476,96 @@ async function loadScheduleData() {
 }
 
 // 5. PERSISTENCIA DE DATOS (LOCAL STORAGE)
+const getStorageKeySuffix = (name) => name.toLowerCase().trim().replace(/[^a-z0-9]/g, '_');
+
+function getSavedTeachersList() {
+    try {
+        const raw = localStorage.getItem("planificador_docente_teachers_list");
+        return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function updateTeachersDatalist(teachers) {
+    if (!DOM.teachersDatalist) return;
+    DOM.teachersDatalist.innerHTML = "";
+    teachers.forEach(t => {
+        const option = document.createElement("option");
+        option.value = t;
+        DOM.teachersDatalist.appendChild(option);
+    });
+}
+
 function saveToLocalStorage() {
+    if (!teacherName) {
+        const state = {
+            selectedIds: Array.from(selectedModuleIds),
+            unavailableIds: Array.from(unavailableModuleIds),
+            teacherName: "",
+            targetHours: targetHours
+        };
+        localStorage.setItem("planificador_docente_state_default", JSON.stringify(state));
+        return;
+    }
+    
+    const suffix = getStorageKeySuffix(teacherName);
     const state = {
         selectedIds: Array.from(selectedModuleIds),
         unavailableIds: Array.from(unavailableModuleIds),
         teacherName: teacherName,
         targetHours: targetHours
     };
-    localStorage.setItem("planificador_docente_state", JSON.stringify(state));
+    
+    localStorage.setItem(`planificador_docente_state_${suffix}`, JSON.stringify(state));
+    localStorage.setItem("planificador_docente_last_teacher", teacherName);
+    
+    let teachers = getSavedTeachersList();
+    if (!teachers.includes(teacherName)) {
+        teachers.push(teacherName);
+        localStorage.setItem("planificador_docente_teachers_list", JSON.stringify(teachers));
+        updateTeachersDatalist(teachers);
+    }
 }
 
-function loadFromLocalStorage() {
-    const raw = localStorage.getItem("planificador_docente_state");
-    if (!raw) return;
-    try {
-        const state = JSON.parse(raw);
-        selectedModuleIds = new Set(state.selectedIds || []);
-        unavailableModuleIds = new Set(state.unavailableIds || []);
-        teacherName = state.teacherName || "";
-        targetHours = state.targetHours || 18;
-        
-        // Rellenar controles
-        DOM.teacherNameInput.value = teacherName;
-        DOM.summaryTeacherName.textContent = teacherName || "No especificado";
+function loadFromLocalStorage(nameToLoad = null) {
+    let name = nameToLoad;
+    if (name === null) {
+        name = localStorage.getItem("planificador_docente_last_teacher") || "";
+    }
+    
+    teacherName = name;
+    DOM.teacherNameInput.value = teacherName;
+    DOM.summaryTeacherName.textContent = teacherName || "No especificado";
+    
+    let key = "planificador_docente_state_default";
+    if (teacherName) {
+        const suffix = getStorageKeySuffix(teacherName);
+        key = `planificador_docente_state_${suffix}`;
+    }
+    
+    const raw = localStorage.getItem(key);
+    if (raw) {
+        try {
+            const state = JSON.parse(raw);
+            selectedModuleIds = new Set(state.selectedIds || []);
+            unavailableModuleIds = new Set(state.unavailableIds || []);
+            targetHours = state.targetHours || 18;
+            DOM.targetHoursInput.value = targetHours;
+            DOM.summaryTargetHours.textContent = `${targetHours} horas`;
+        } catch (e) {
+            console.error("Error al leer el estado de localStorage", e);
+        }
+    } else {
+        selectedModuleIds.clear();
+        unavailableModuleIds.clear();
+        targetHours = 18;
         DOM.targetHoursInput.value = targetHours;
         DOM.summaryTargetHours.textContent = `${targetHours} horas`;
-    } catch (e) {
-        console.error("Error al leer el estado de localStorage", e);
     }
+    
+    const teachers = getSavedTeachersList();
+    updateTeachersDatalist(teachers);
 }
 
 // 6. RENDERIZADO DE MÓDULOS (CATÁLOGO)

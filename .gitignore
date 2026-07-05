@@ -1,0 +1,6 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Local files not part of the web project
+*.pdf

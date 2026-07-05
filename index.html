@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificador de Horas Docentes 2026/2027</title>
+    <meta name="description" content="Calculadora interactiva para el reparto de horas de docencia del departamento de informática.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                </div>
+                <div class="logo-text">
+                    <h1>Planificador de Docencia</h1>
+                    <span class="sub">Departamento de Informática • Curso 2026/2027</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="btn-icon" title="Cambiar tema">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="app-main">
+            <!-- Left Side: Catalog of Modules -->
+            <section class="catalog-section">
+                <!-- Filters & Search Toolbar -->
+                <div class="toolbar-card">
+                    <!-- Teacher Info Form inside Header/Toolbar -->
+                    <div class="teacher-info-row">
+                        <div class="input-group">
+                            <label for="teacher-name">Nombre del Profesor/a:</label>
+                            <div class="input-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                <input type="text" id="teacher-name" placeholder="Escribe tu nombre..." autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="input-group shrink">
+                            <label for="target-hours">Horas Objetivo (H/S):</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="target-hours" min="1" max="40" value="18">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="search-row">
+                        <div class="search-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <input type="text" id="search-input" placeholder="Buscar módulo o grupo (ej. Redes, 1º-SMR)...">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <span class="filter-label">Ciclo / Curso:</span>
+                        <div class="filter-badges" id="course-filters">
+                            <button class="badge active" data-course="all">Todos</button>
+                            <button class="badge" data-course="SMR">SMR</button>
+                            <button class="badge" data-course="ASIR">ASIR</button>
+                            <button class="badge" data-course="DAW">DAW</button>
+                            <button class="badge" data-course="DAM">DAM</button>
+                            <button class="badge" data-course="CIBER">Ciberseguridad</button>
+                            <button class="badge" data-course="FPB">FP Básica (FPB)</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <span class="filter-label">Turno:</span>
+                        <div class="filter-badges" id="shift-filters">
+                            <button class="badge active" data-shift="all">Todos</button>
+                            <button class="badge" data-shift="M">Mañana (M)</button>
+                            <button class="badge" data-shift="T">Tarde (T)</button>
+                            <button class="badge" data-shift="SM">Semipresencial (SM)</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <span class="filter-label">Disponibilidad:</span>
+                        <div class="checkbox-wrapper">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="hide-unavailable-checkbox">
+                                <span>Ocultar asignaturas marcadas como "No disponible"</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Catalog Grid -->
+                <div class="catalog-header">
+                    <h2 class="section-title">Módulos Disponibles</h2>
+                    <span id="catalog-count" class="count-tag">106 módulos</span>
+                </div>
+                
+                <div class="modules-grid" id="modules-container">
+                    <!-- Cards will be dynamically inserted here -->
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Cargando asignaturas...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Side: Sticky Summary Sidebar -->
+            <aside class="summary-section">
+                <div class="sticky-sidebar">
+                    <!-- Summary Card -->
+                    <div class="summary-card">
+                        <div class="card-header">
+                            <h3>Resumen de Selección</h3>
+                        </div>
+                        
+                        <!-- Progress Indicator Area -->
+                        <div class="progress-area">
+                            <div class="circular-progress-container">
+                                <svg class="progress-ring" width="160" height="160">
+                                    <circle class="progress-ring-circle-bg" stroke="var(--bg-card-hover)" stroke-width="12" fill="transparent" r="70" cx="80" cy="80"/>
+                                    <circle class="progress-ring-circle" id="progress-circle" stroke="url(#progress-gradient)" stroke-width="12" stroke-dasharray="439.82" stroke-dashoffset="439.82" stroke-linecap="round" fill="transparent" r="70" cx="80" cy="80"/>
+                                    <defs>
+                                        <linearGradient id="progress-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="var(--primary-glow)"/>
+                                            <stop offset="100%" stop-color="var(--accent-glow)"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div class="progress-text">
+                                    <span class="hours-num" id="total-hours-display">0</span>
+                                    <span class="hours-label">Horas / Semana</span>
+                                </div>
+                            </div>
+                            
+                            <div class="status-badge status-empty" id="status-badge">
+                                Sin selección
+                            </div>
+                        </div>
+
+                        <!-- Details list -->
+                        <div class="summary-details">
+                            <div class="detail-row">
+                                <span>Profesor/a:</span>
+                                <strong id="summary-teacher-name">No especificado</strong>
+                            </div>
+                            <div class="detail-row">
+                                <span>Asignaturas seleccionadas:</span>
+                                <strong id="summary-module-count">0</strong>
+                            </div>
+                            <div class="detail-row">
+                                <span>Objetivo:</span>
+                                <strong id="summary-target-hours">18 horas</strong>
+                            </div>
+                        </div>
+
+                        <!-- Selected items list -->
+                        <div class="selected-list-container">
+                            <h4 class="list-title">Módulos seleccionados</h4>
+                            <div class="selected-items-list" id="selected-items-container">
+                                <div class="empty-list-message">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                                    <p>No has seleccionado ningún módulo todavía. Haz clic en las tarjetas de la izquierda para añadirlos.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="summary-actions">
+                            <button id="btn-print" class="btn btn-primary btn-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                                Imprimir / Exportar PDF
+                            </button>
+                            <div class="btn-group-row">
+                                <button id="btn-copy" class="btn btn-secondary btn-half">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    Copiar JSON
+                                </button>
+                                <button id="btn-clear" class="btn btn-danger btn-half">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                                    Limpiar todo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Print Template (Hidden by default, styled for print) -->
+    <div id="print-template" class="print-only">
+        <div class="print-header">
+            <h2>HOJA DE DESIDERATA Y HORAS DOCENTES</h2>
+            <h3>Departamento de Informática • Curso 2026/2027</h3>
+        </div>
+        <div class="print-metadata">
+            <p><strong>Profesor/a:</strong> <span id="print-teacher-name">No especificado</span></p>
+            <p><strong>Fecha de Generación:</strong> <span id="print-date"></span></p>
+        </div>
+        <table class="print-table">
+            <thead>
+                <tr>
+                    <th>GRUPO</th>
+                    <th>HORAS (H/S)</th>
+                    <th>MÓDULO</th>
+                </tr>
+            </thead>
+            <tbody id="print-table-body">
+                <!-- Selected rows will go here -->
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="2" class="text-right"><strong>Total Horas Seleccionadas:</strong></td>
+                    <td><strong id="print-total-hours">0 H/S</strong></td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="text-right"><strong>Horas Objetivo:</strong></td>
+                    <td><strong id="print-target-hours">18 H/S</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+        
+        <div class="print-signatures">
+            <div class="signature-box">
+                <p>Firma del Profesor/a:</p>
+                <div class="sig-line"></div>
+            </div>
+            <div class="signature-box">
+                <p>Firma del Jefe/a de Departamento:</p>
+                <div class="sig-line"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>

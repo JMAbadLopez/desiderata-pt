@@ -1,0 +1,320 @@
+[
+  {
+    "id": 1,
+    "group": "1º FPB",
+    "hours": 11,
+    "module": "M Equip. Eléctricos y Electrónicos"
+  },
+  {
+    "id": 2,
+    "group": "1º FPB",
+    "hours": 7,
+    "module": "M Montaje y Mto. Sist. Inform"
+  },
+  {
+    "id": 3,
+    "group": "CIBERSEGURIDAD",
+    "hours": 4,
+    "module": "T Análisis forense informático"
+  },
+  {
+    "id": 4,
+    "group": "CIBERSEGURIDAD",
+    "hours": 4,
+    "module": "T Puesta en producción segura"
+  },
+  {
+    "id": 5,
+    "group": "CIBERSEGURIDAD",
+    "hours": 7,
+    "module": "T Bastionado de redes y sistemas"
+  },
+  {
+    "id": 6,
+    "group": "2º FPB",
+    "hours": 8,
+    "module": "M Int. Mto. Redes Transm. Datos"
+  },
+  {
+    "id": 7,
+    "group": "2º FPB",
+    "hours": 8,
+    "module": "M Op. Aux. Configu. Y Explotación"
+  },
+  {
+    "id": 8,
+    "group": "2º FPB",
+    "hours": 2,
+    "module": "M Proyecto intermodular"
+  },
+  {
+    "id": 9,
+    "group": "1º-SMR-M",
+    "hours": 7,
+    "module": "M Montaje y mto"
+  },
+  {
+    "id": 10,
+    "group": "1º-SMR-M",
+    "hours": 7,
+    "module": "M Aplics Ofimáticas"
+  },
+  {
+    "id": 11,
+    "group": "1º-SMR-M",
+    "hours": 4,
+    "module": "M SOP Monopuesto"
+  },
+  {
+    "id": 12,
+    "group": "1º-SMR-T1",
+    "hours": 7,
+    "module": "T Montaje y mto"
+  },
+  {
+    "id": 13,
+    "group": "1º-SMR-T1",
+    "hours": 7,
+    "module": "T Aplics Ofimáticas (VAL)"
+  },
+  {
+    "id": 14,
+    "group": "1º-SMR-T1",
+    "hours": 4,
+    "module": "T SOP Monopuesto"
+  },
+  {
+    "id": 15,
+    "group": "1º-SMR-SM",
+    "hours": 6,
+    "module": "SM Montaje y mto"
+  },
+  {
+    "id": 16,
+    "group": "1º-SMR-SM",
+    "hours": 6,
+    "module": "SM Aplics Ofimáticas"
+  },
+  {
+    "id": 17,
+    "group": "1º-SMR-SM",
+    "hours": 3,
+    "module": "SM SOP Monopuesto"
+  },
+  {
+    "id": 18,
+    "group": "1º-SMR-T2",
+    "hours": 7,
+    "module": "T Montaje y mto"
+  },
+  {
+    "id": 19,
+    "group": "1º-SMR-T2",
+    "hours": 7,
+    "module": "T Aplics Ofimáticas"
+  },
+  {
+    "id": 20,
+    "group": "1º-SMR-T2",
+    "hours": 4,
+    "module": "T SOP Monopuesto"
+  },
+  {
+    "id": 21,
+    "group": "2º-SMR-M",
+    "hours": 6,
+    "module": "M Sistemas Operativos en Red"
+  },
+  {
+    "id": 22,
+    "group": "2º-SMR-T1",
+    "hours": 6,
+    "module": "T Sistemas Operativos en Red"
+  },
+  {
+    "id": 23,
+    "group": "2º-SMR-T1",
+    "hours": 1,
+    "module": "T Digitalización"
+  },
+  {
+    "id": 24,
+    "group": "2º-SMR-T1",
+    "hours": 2,
+    "module": "T Proyecto intermodular"
+  },
+  {
+    "id": 25,
+    "group": "2º-SMR-SM",
+    "hours": 6,
+    "module": "SM Sistemas Operativos en Red"
+  },
+  {
+    "id": 26,
+    "group": "2º-SMR-T2",
+    "hours": 6,
+    "module": "T Sistemas Operativos en Red"
+  },
+  {
+    "id": 27,
+    "group": "2º-SMR-T2",
+    "hours": 1,
+    "module": "T Digitalización"
+  },
+  {
+    "id": 28,
+    "group": "2º-SMR-T2",
+    "hours": 2,
+    "module": "T Proyecto intermodular"
+  },
+  {
+    "id": 29,
+    "group": "1º-ASIR-M",
+    "hours": 7,
+    "module": "M Implantación de SOP"
+  },
+  {
+    "id": 30,
+    "group": "1º-ASIR-M",
+    "hours": 3,
+    "module": "M Fundamentos de Hardware"
+  },
+  {
+    "id": 31,
+    "group": "1º-ASIR-SM",
+    "hours": 6,
+    "module": "SM Implantación de SOP"
+  },
+  {
+    "id": 32,
+    "group": "1º-ASIR-SM",
+    "hours": 2,
+    "module": "SM Fundamentos de Hardware"
+  },
+  {
+    "id": 33,
+    "group": "2º-ASIR-M",
+    "hours": 4,
+    "module": "M Adm de Sist. Operativos"
+  },
+  {
+    "id": 34,
+    "group": "2º-ASIR-M",
+    "hours": 1,
+    "module": "M Digitalización"
+  },
+  {
+    "id": 35,
+    "group": "2º-ASIR-M",
+    "hours": 3,
+    "module": "M Módulo optativo"
+  },
+  {
+    "id": 36,
+    "group": "2º-ASIR-SM",
+    "hours": 4,
+    "module": "SM Adm de Sist. Operativos"
+  },
+  {
+    "id": 37,
+    "group": "2º-ASIR-SM",
+    "hours": 1,
+    "module": "SM Digitalización"
+  },
+  {
+    "id": 38,
+    "group": "1º-DAW-M",
+    "hours": 5,
+    "module": "M Sistemas informáticos"
+  },
+  {
+    "id": 39,
+    "group": "1º-DAM-T",
+    "hours": 5,
+    "module": "T Sistemas informáticos"
+  },
+  {
+    "id": 40,
+    "group": "1º-DAW-SM",
+    "hours": 4,
+    "module": "SM Sistemas informáticos"
+  },
+  {
+    "id": 41,
+    "group": "1º-DAM-SM",
+    "hours": 4,
+    "module": "SM Sistemas informáticos"
+  },
+  {
+    "id": 42,
+    "group": "2º-DAW-M",
+    "hours": 6,
+    "module": "M Desarrollo Web ent. Cliente"
+  },
+  {
+    "id": 43,
+    "group": "2º-DAW-M",
+    "hours": 4,
+    "module": "M Diseño Interfaces Web"
+  },
+  {
+    "id": 44,
+    "group": "2º-DAW-M",
+    "hours": 3,
+    "module": "M Módulo optativo"
+  },
+  {
+    "id": 45,
+    "group": "2º-DAW-SM",
+    "hours": 6,
+    "module": "SM Desarrollo Web ent. Cliente"
+  },
+  {
+    "id": 46,
+    "group": "2º-DAW-SM",
+    "hours": 4,
+    "module": "SM Diseño Interfaces Web"
+  },
+  {
+    "id": 47,
+    "group": "2º-DAM-T",
+    "hours": 5,
+    "module": "T Desarrollo de Interfaces"
+  },
+  {
+    "id": 48,
+    "group": "2º-DAM-T",
+    "hours": 4,
+    "module": "T Sists de Gestión Empresarial"
+  },
+  {
+    "id": 49,
+    "group": "2º-DAM-T",
+    "hours": 1,
+    "module": "T Digitalización"
+  },
+  {
+    "id": 50,
+    "group": "2º-DAM-SM",
+    "hours": 5,
+    "module": "SM Desarrollo de Interfaces"
+  },
+  {
+    "id": 51,
+    "group": "2º-DAM-SM",
+    "hours": 3,
+    "module": "SM Sists de Gestión Empresarial"
+  },
+  {
+    "id": 52,
+    "group": "2º-DAM-SM",
+    "hours": 2,
+    "module": "SM Proyecto intermodular"
+  },
+  {
+    "id": 53,
+    "group": "2º-DAM-SM",
+    "hours": 1,
+    "module": "SM Digitalización"
+  }
+]
